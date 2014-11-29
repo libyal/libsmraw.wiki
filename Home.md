@@ -1,14 +1,18 @@
 libsmraw is a library to access the (split) RAW image format.
 
+Project information:
+* Status: alpha
+* Licence: LGPLv3+
+
 Work in progress:
 * Dokan library support
+* Thread-safety in handle API functions
 
 Planned:
 * Info file support
-* Multi-threading support
 * Python 3 support
 
 For more information see:
 * [How to build from source](https://github.com/libyal/libsmraw/wiki/Building)
-* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSRml2cndCelp2R3M/)
+* [Downloads](https://github.com/libyal/libsmraw/releases)
 
