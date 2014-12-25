@@ -11,37 +11,43 @@ pysmraw.get_version()
 ```
 import pysmraw
 
+
 smraw_handle = pysmraw.handle()
 
-smraw_handle.open("image.raw")
+smraw_handle.open(["image.raw"])
 
 smraw_handle.close()
 ```
 
-**Note that the explicit call to close is not required.**
+The explicit call to smraw_handle.close() is not required.
+
+smraw_handle.open() requires a list of all 
+the necessary filenames. You can use the pysmraw.glob() to 
+obtain a list of available filenames from "image.raw", e.g.
+```
+filenames = pysmraw.glob("image.raw")
+
+smraw_handle.open(filenames)
+```
 
 ## Open handle using a file-like object
 ```
 import pysmraw
 
+
 file_object = open("image.raw", "rb")
 
 smraw_handle = pysmraw.handle()
 
-smraw_handle.open_file_object(file_object)
+smraw_handle.open_file_objects([file_object])
 
 smraw_handle.close()
 ```
 
-**Note that the explicit call to close is not required.**
+The explicit call to smraw_handle.close() is not required.
 
-## Also see
-```
-import pysmraw
-
-help(pysmraw)
-help(pysmraw.handle)
-```
+smraw_handle.open_file_objects() requires a 
+list of all the necessary file objects.
 
 # VB.Net development
 ## Open and close
