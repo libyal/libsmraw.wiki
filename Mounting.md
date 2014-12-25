@@ -2,6 +2,7 @@
 To mount a (split) RAW image you can use smrawmount.
 
 There is support for the following back-ends:
+
 * Dokan library
 * fuse
 * OSXFuse
@@ -11,7 +12,7 @@ To build smrawmount see [Building](https://github.com/libyal/libsmraw/wiki/Build
 # Mounting
 To mount a (split) RAW image:
 ```
-smrawmountNone image.raw.000 /mnt/smrawimage/
+smrawmount image.raw.000 /mnt/smrawimage/
 ```
 
 This will expose a device file that provides the RAW volume data contained in the (split) RAW image.
@@ -43,13 +44,13 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the smrawmount -X option:
 ```
-smrawmount -X allow_rootNone image.raw.000 /mnt/smrawimage/
+smrawmount -X allow_root image.raw.000 /mnt/smrawimage/
 ```
 
 ## Windows
 To mount a (split) RAW image on Windows:
 ```
-smrawmountNone image.raw.000 x:
+smrawmount image.raw.000 x:
 ```
 
 At the moment the smrawmount keeps a hold on the console.
@@ -83,12 +84,14 @@ Building:
 ```
 
 On Mac OS X:
+
 * make sure that you only have OSXFuse installed and not another variant, like MacFuse, besides it.
 * try adding the C pre processor flags that set the fuse API version, e.g.
 
 ```
 CPPFLAGS=-DFUSE_USE_VERSION=26 ./configure
 ```
+
 * if all else fails; file a support issue and attach config.log
 
 On Ubuntu:
