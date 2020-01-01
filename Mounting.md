@@ -1,5 +1,5 @@
 # Introduction
-To mount a (split) RAW image you can use smrawmount.
+To mount a storage media (split) RAW image file you can use smrawmount.
 
 There is support for the following back-ends:
 
@@ -12,23 +12,37 @@ To build smrawmount see [Building](https://github.com/libyal/libsmraw/wiki/Build
 # Mounting
 To mount a (split) RAW image:
 ```
-smrawmount image.raw.000 /mnt/smrawimage/
+smrawmount image.raw.000 /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW volume data contained in the (split) RAW image.
 ```
-/mnt/smrawimage/raw1
+/mnt/fuse/smraw1
 ```
 
 If you get the error:
 ```
-No sub system to mount SMRAW format.
+No sub system to mount SMRAW.
 ```
 
 That means fuse was not detected when building the smrawtools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-## Why is /mnt/smrawimage/ not accessible as root
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
+```
+mount -o loop,ro,offset=${OFFSET} /mnt/fuse/smraw1 /mnt/file_system
+```
+
+Make sure to define ${OFFSET} to contan the byte offset, relative to the start
+of the device file, of the start of the file system.
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/smraw1
+```
+
+## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when a (split) RAW image is mounted.
 To enable this functionality first check the fuse documentation.
 
@@ -44,7 +58,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the smrawmount -X option:
 ```
-smrawmount -X allow_root image.raw.000 /mnt/smrawimage/
+smrawmount -X allow_root image.raw.000 /mnt/fuse
 ```
 
 ## Windows
@@ -57,18 +71,18 @@ At the moment the smrawmount keeps a hold on the console.
 
 This will expose a device file that provides the RAW volume data contained in the (split) RAW image.
 ```
-X:\RAW1
+X:\SMRAW1
 ```
 
 # Unmounting
-You can unmount /mnt/smrawimage/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/smrawimage/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/smrawimage/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows
